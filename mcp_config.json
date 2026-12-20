@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "bash",
+      "args": [
+        "${PLUGIN_ROOT}/bin/layercraft-server",
+        "--data_dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

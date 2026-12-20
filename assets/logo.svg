@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="lcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="lcTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="lcLock" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <!-- Outer rounded badge with ~10% baked-in margin -->
+  <rect x="24" y="24" width="208" height="208" rx="44" fill="url(#lcBg)" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="3" />
+  <!-- Bottom layer plane -->
+  <path d="M56 154 L128 190 L200 154 L128 118 Z" fill="#334155" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Middle layer plane -->
+  <path d="M56 126 L128 162 L200 126 L128 90 Z" fill="#1e3a8a" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Top AI-editable layer plane -->
+  <path d="M56 98 L128 134 L200 98 L128 62 Z" fill="url(#lcTop)" stroke="#e0f2fe" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Precision crosshair dot on top layer -->
+  <circle cx="128" cy="98" r="7" fill="#ffffff" />
+  <!-- Amber lock shield badge in bottom-right corner -->
+  <circle cx="182" cy="182" r="28" fill="#0f172a" stroke="url(#lcLock)" stroke-width="3.5" />
+  <rect x="171" y="180" width="22" height="16" rx="4" fill="url(#lcLock)" />
+  <path d="M175 180 V174 A7 7 0 0 1 189 174 V180" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" />
+</svg>

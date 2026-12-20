@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+# Resolve Node >= 20 reliably even when launched from macOS/Linux GUI without shell PATH
+NODE_BIN=""
+
+find_latest_nvm_node() {
+  local nvm_dir="${NVM_DIR:-$HOME/.nvm}"
+  if [[ -d "${nvm_dir}/versions/node" ]]; then
+    ls -1d "${nvm_dir}/versions/node"/v*/bin/node 2>/dev/null | sort -V | tail -n 1 || true
+  fi
+}
+
+NVM_NODE="$(find_latest_nvm_node)"
+
+for candidate in \
+  "${LAYERCRAFT_NODE_BIN:-}" \
+  "$(command -v node 2>/dev/null || true)" \
+  "$NVM_NODE" \
+  "$HOME/.volta/bin/node" \
+  "$HOME/.fnm/current/bin/node" \
+  "/opt/homebrew/bin/node" \
+  "/usr/local/bin/node"; do
+  if [[ -n "$candidate" && -x "$candidate" ]]; then
+    NODE_BIN="$candidate"
+    break
+  fi
+done
+
+if [[ -z "$NODE_BIN" ]]; then
+  echo "LayerCraft error: could not find node executable in PATH or standard locations." >&2
+  exit 1
+fi
+
+exec "$NODE_BIN" "${PLUGIN_ROOT}/dist/server/index.js" "$@"

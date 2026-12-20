@@ -1,0 +1,17 @@
+{
+  "name": "layercraft",
+  "displayName": "LayerCraft · AI 原生图片编辑器",
+  "version": "1.0.0",
+  "description": "面向 AI Agent 设计的分层图片编辑器：支持独立图层、对象识别提取、局部编辑、可编辑文字、精确定位、像素级锁定保护区与修改前后对比。",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "hhhhhh1140",
+    "url": "https://github.com/hhhhhh1140"
+  },
+  "repository": "https://github.com/hhhhhh1140/LayerCraft",
+  "suggestedPrompts": [
+    "打开 LayerCraft 电商主图模板，只修改标题文案并把价格胶囊居中，保持商品瓶身完全不变",
+    "识别当前图片里的独立对象，提取为独立图层并给主体加上锁定保护区",
+    "对选区背景做局部冷色调光影调整，并用像素热力图对比确认锁定区 0 像素漂移"
+  ]
+}
